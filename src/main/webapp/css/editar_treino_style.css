@@ -1,0 +1,363 @@
+body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background: #000;
+    color: white;
+}
+
+h1, h2, h3, h4 {
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-weight: 800;
+}
+
+/* PAGE */
+.page {
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+/* CARD */
+.card {
+    width: 100%;
+    max-width: 900px;
+    background: #1a1a1a;
+    border-radius: 16px;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* TOPO */
+.top-bar {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 10px;
+}
+
+/* VOLTAR */
+.back-button {
+    cursor: pointer;
+    font-size: 14px;
+    opacity: 0.8;
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    opacity: 1;
+    color: red;
+}
+
+/* HEADER FORM */
+.form-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+/* INPUTS */
+label {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: #333;
+    color: white;
+    box-sizing: border-box;
+}
+
+/* ROW */
+.row {
+    display: flex;
+    gap: 15px;
+}
+
+/* ADD EX */
+.add-ex {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    margin: 20px 0;
+    font-weight: 700;
+    color: white;
+    transition: 0.2s ease;
+}
+
+.add-ex:hover {
+    color: red;
+}
+
+.icon-plus {
+    font-size: 18px;
+    color: white;
+}
+
+/* DIVIDER */
+.divider {
+    height: 1px;
+    background: #333;
+    margin: 15px 0;
+}
+
+/* EXERCÍCIOS */
+.exercicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 15px;
+}
+
+/* CARD EX */
+.ex-card {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 15px;
+    transition: 0.2s ease;
+}
+
+.ex-card:hover {
+    border-color: red;
+    transform: translateY(-2px);
+}
+
+/* HEADER EX */
+.ex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ACTIONS */
+.actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.actions span {
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* EDITAR */
+.edit {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.edit:hover {
+    color: #00bfff;
+    text-decoration: underline;
+}
+
+/* EXCLUIR */
+.delete {
+    color: red;
+    font-size: 12px;
+}
+
+.delete:hover {
+    text-decoration: underline;
+}
+
+/* OBS */
+.obs {
+    margin-top: 10px;
+    font-size: 12px;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+/* SAVE */
+.save {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.save button,
+.save a {
+    background: red;
+    border: none;
+    padding: 12px 30px;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.save button:hover,
+.save a:hover {
+    transform: scale(1.03);
+    background: #cc0000;
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 9999;
+}
+
+/* MODAL CARD */
+.modal-content {
+    width: 100%;
+    max-width: 600px;
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 20px;
+    box-sizing: border-box;
+    border: 1px solid #333;
+}
+
+/* SELECTS */
+.selectors {
+    display: flex;
+    gap: 10px;
+}
+
+.select-box {
+    flex: 1;
+    background: #333;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+/* MODAL ACTIONS */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-cancel {
+    background: transparent;
+    border: 1px solid #444;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-cancel:hover {
+    border-color: red;
+}
+
+.btn-save {
+    background: red;
+    border: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.btn-save:hover {
+    background: #cc0000;
+}
+
+/* TEXTAREA */
+textarea {
+    resize: none;
+}
+
+/* =========================
+   EDITAR TREINO
+========================= */
+
+.edit-treino-box {
+    margin-top: 35px;
+    padding: 25px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 14px;
+}
+
+.edit-title {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.edit-treino-box input,
+.edit-treino-box select {
+    background: #222;
+    border: 1px solid #444;
+    transition: 0.2s ease;
+}
+
+.edit-treino-box input:focus,
+.edit-treino-box select:focus {
+    border-color: red;
+}
+
+.edit-treino-box label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.edit-treino-box .save {
+    justify-content: flex-end;
+}
+
+.edit-treino-box button {
+    background: red;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.edit-treino-box button:hover {
+    transform: scale(1.03);
+    background: #cc0000;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+
+    .page {
+        padding: 20px;
+    }
+
+    .row,
+    .selectors {
+        flex-direction: column;
+    }
+
+    .modal-content {
+        width: 95%;
+    }
+
+    .save {
+        justify-content: center;
+    }
+
+}

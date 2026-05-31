@@ -1,5 +1,8 @@
 package com.athletelab.usuario;
 
+import com.athletelab.treinador.PerfilTreinadorModel;
+import com.athletelab.atleta.PerfilAtletaModel;
+
 import java.time.LocalDate;
 
 public class UsuarioModel {
@@ -9,13 +12,16 @@ public class UsuarioModel {
     private String email;
     private String senha;
     private String telefone;
-    private LocalDate dataNascimento;
+    private String dataNascimento;
     private String cidadeUF;
     private LocalDate dataCriacao;
     private boolean ativo;
     private String tipoUsuario;
+    private String foto;
+    private PerfilTreinadorModel perfilTreinador;
+    private PerfilAtletaModel perfilAtleta;
 
-    public UsuarioModel(String nome, String email, String senha, String telefone, LocalDate dataNascimento, String cidadeUF, String tipoUsuario) {
+    public UsuarioModel(String nome, String email, String senha, String telefone, String dataNascimento, String cidadeUF, String tipoUsuario) {
         this.nome = nome;
         this.email = email;
         this.senha = senha;
@@ -29,6 +35,19 @@ public class UsuarioModel {
 
     public  UsuarioModel(){
 
+    }
+    public PerfilAtletaModel getPerfilAtleta() {
+        return perfilAtleta;
+    }
+    public void setPerfilAtleta(PerfilAtletaModel perfilAtleta) {
+        this.perfilAtleta = perfilAtleta;
+    }
+    public PerfilTreinadorModel getPerfilTreinador() {
+        return perfilTreinador;
+    }
+
+    public void setPerfilTreinador(PerfilTreinadorModel perfilTreinador) {
+        this.perfilTreinador = perfilTreinador;
     }
 
     public int getIdUsuario() {
@@ -63,11 +82,11 @@ public class UsuarioModel {
         this.telefone = telefone;
     }
 
-    public LocalDate getDataNascimento() {
+    public String getDataNascimento() {
         return dataNascimento;
     }
 
-    public void setDataNascimento(LocalDate dataNascimento) {
+    public void setDataNascimento(String dataNascimento) {
         this.dataNascimento = dataNascimento;
     }
 
@@ -106,7 +125,22 @@ public class UsuarioModel {
     public String getTipoUsuario() {
         return tipoUsuario;
     }
+
     public void setTipoUsuario(String tipoUsuario) {
         this.tipoUsuario = tipoUsuario;
+    }
+
+    public String getFoto() { return foto; }
+
+    public void setFoto(String foto) { this.foto = foto; }
+
+    private PerfilTreinadorModel perfilTecnico; // Novo campo
+
+    public PerfilTreinadorModel getPerfilTecnico() { return perfilTecnico; }
+    public void setPerfilTecnico(PerfilTreinadorModel perfilTecnico) { this.perfilTecnico = perfilTecnico; }
+
+    // Método para checar se o bloqueio deve aparecer
+    public boolean hasPerfilCompleto() {
+        return perfilTecnico != null && perfilTecnico.getModalidade() != null;
     }
 }
