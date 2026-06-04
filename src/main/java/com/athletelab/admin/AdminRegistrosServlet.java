@@ -15,39 +15,31 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-@WebServlet("/admin")
-public class AdminServlet extends HttpServlet {
+@WebServlet("/admin/registros")
+public class AdminRegistrosServlet extends HttpServlet {
 
     @Override
-    protected void doGet(HttpServletRequest requisicao,
-                         HttpServletResponse resposta)
-            throws ServletException, IOException {
+    protected void doGet(HttpServletRequest requisicao, HttpServletResponse resposta)  throws ServletException, IOException {
 
         HttpSession sessao = requisicao.getSession(false);
 
-        // ================= VERIFICA LOGIN =================
         if (sessao == null) {
             resposta.sendRedirect(requisicao.getContextPath() + "/index.jsp");
             return;
         }
 
-        // ================= PEGA USUÁRIO =================
-        UsuarioModel admin =
-                (UsuarioModel) sessao.getAttribute("usuarioLogado");
+        UsuarioModel admin = (UsuarioModel) sessao.getAttribute("usuarioLogado");
 
-        // ================= VERIFICA NULL =================
         if (admin == null) {
             resposta.sendRedirect(requisicao.getContextPath() + "/index.jsp");
             return;
         }
 
-        // ================= VERIFICA ADMIN =================
         if (!"ADMIN".equals(admin.getTipoUsuario())) {
             resposta.sendRedirect(requisicao.getContextPath() + "/index.jsp");
             return;
         }
 
-        // ================= PARAMETROS =================
         String nome = requisicao.getParameter("nome");
         String id = requisicao.getParameter("id");
         String tipo = requisicao.getParameter("tipo");
@@ -57,34 +49,23 @@ public class AdminServlet extends HttpServlet {
         List<UsuarioModel> usuarios = dao.listar();
 
         if (nome != null && !nome.isEmpty()) {
-            usuarios = usuarios.stream()
-                    .filter(u -> u.getNome() != null &&
-                            u.getNome().toLowerCase().contains(nome.toLowerCase()))
-                    .collect(Collectors.toList());
+            usuarios = usuarios.stream().filter(u -> u.getNome() != null && u.getNome().toLowerCase().contains(nome.toLowerCase())).collect(Collectors.toList());
         }
 
         if (id != null && !id.isEmpty()) {
             try {
                 int idInt = Integer.parseInt(id);
-
-                usuarios = usuarios.stream()
-                        .filter(u -> u.getIdUsuario() == idInt)
-                        .collect(Collectors.toList());
+                usuarios = usuarios.stream().filter(u -> u.getIdUsuario() == idInt).collect(Collectors.toList());
 
             } catch (Exception ignored) {}
         }
 
         if (tipo != null && !tipo.isEmpty()) {
-            usuarios = usuarios.stream()
-                    .filter(u -> tipo.equals(u.getTipoUsuario()))
-                    .collect(Collectors.toList());
+            usuarios = usuarios.stream().filter(u -> tipo.equals(u.getTipoUsuario())).collect(Collectors.toList());
         }
 
         requisicao.setAttribute("usuarios", usuarios);
-
-        RequestDispatcher dispatcher =
-                requisicao.getRequestDispatcher("WEB-INF/registros.jsp");
-
+        RequestDispatcher dispatcher = requisicao.getRequestDispatcher("/WEB-INF/registros.jsp");
         dispatcher.forward(requisicao, resposta);
     }
 }

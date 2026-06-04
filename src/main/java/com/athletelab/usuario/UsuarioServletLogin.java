@@ -1,8 +1,6 @@
 package com.athletelab.usuario;
 
-
 import java.io.IOException;
-
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -36,59 +34,33 @@ public class UsuarioServletLogin extends HttpServlet {
         HttpSession sessao = requisicao.getSession();
         String tipoUsuario = (String) sessao.getAttribute("tipoUsuario");
 
-        // ================= ADMIN TEMPORÁRIO =================
-
-        if(email.equals("adm013@gmail.com")
-                && senha.equals("adm1234")){
-
-            UsuarioModel admin = new UsuarioModel();
-
-            admin.setNome("Cauã Lobato");
-            admin.setEmail(email);
-            admin.setTipoUsuario("ADMIN");
-
-            sessao.setAttribute("usuarioLogado", admin);
-
-            resposta.sendRedirect("admin");
-
-            return;
-        }
-
-
         if (email == null || email.isBlank() || senha == null || senha.isBlank() || tipoUsuario == null || tipoUsuario.isBlank()) {
 
             requisicao.setAttribute("erro", "Preencha email e senha");
-
-            RequestDispatcher dispatcher =
-                    requisicao.getRequestDispatcher("WEB-INF/login.jsp");
-
+            RequestDispatcher dispatcher = requisicao.getRequestDispatcher("WEB-INF/login.jsp");
             dispatcher.forward(requisicao, resposta);
-
             return;
         }
 
-        UsuarioModel usuario = UsuarioDAO.login(email, senha, tipoUsuario);
+        UsuarioDAO usuarioDAO = new UsuarioDAO();
+        UsuarioModel usuario = usuarioDAO.login(email, senha, tipoUsuario);
 
         if (usuario != null) {
 
             HttpSession sessaoAntiga = requisicao.getSession(false);
 
-            if (sessaoAntiga != null) {
-                sessaoAntiga.invalidate();
-            }
-
+            if (sessaoAntiga != null) {sessaoAntiga.invalidate();}
             sessao = requisicao.getSession();
             sessao.setAttribute("usuarioLogado", usuario);
-
             tipoUsuario = usuario.getTipoUsuario();
 
             if ("TREINADOR".equals(tipoUsuario) || "ATLETA".equals(tipoUsuario)) {
 
-                resposta.sendRedirect(requisicao.getContextPath() + "/home");
+                resposta.sendRedirect(requisicao.getContextPath() + "/sobre");
 
             } else if (usuario.getTipoUsuario().equals("ADMIN")) {
 
-                resposta.sendRedirect(requisicao.getContextPath() + "/admin");
+                resposta.sendRedirect(requisicao.getContextPath() + "/admin/painel");
 
             } else {
 
@@ -97,14 +69,9 @@ public class UsuarioServletLogin extends HttpServlet {
             }
 
         } else {
-
             requisicao.setAttribute("erro", "Email ou senha inválidos");
-
-            RequestDispatcher dispatcher =
-                    requisicao.getRequestDispatcher("WEB-INF/login.jsp");
-
+            RequestDispatcher dispatcher = requisicao.getRequestDispatcher("WEB-INF/login.jsp");
             dispatcher.forward(requisicao, resposta);
-
         }
     }
 }

@@ -32,7 +32,7 @@
 
             <!-- CARD 1 -->
 
-            <a href="${pageContext.request.contextPath}/admin" class="admin-card">
+            <a href="${pageContext.request.contextPath}/admin/registros" class="admin-card">
 
                 <div class="icon-area">
 
@@ -63,10 +63,10 @@
 
                 </div>
 
-                <h2>Treinos e Times</h2>
+                <h2>Treinos</h2>
 
                 <p>
-                    Crie equipes, organize treinos
+                    Crie treinos, organize
                     e gerencie atividades esportivas.
                 </p>
 
