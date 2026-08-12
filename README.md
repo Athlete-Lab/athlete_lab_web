@@ -175,7 +175,7 @@ Desenvolvedor Full Stack
 </td>
 
 <td align="center">
-<img src="https://github.com/Marcosmh7xb.png" width="100px" style="border-radius:50%"/><br>
+<img src="https://github.com/marcoshenrique7.png" width="100px" style="border-radius:50%"/><br>
 <b>Marcos Henrique</b><br>
 Líder do Projeto e Desenvolvedor Full Stack
 </td>
